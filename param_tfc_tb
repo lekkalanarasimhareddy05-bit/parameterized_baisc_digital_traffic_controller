@@ -1,0 +1,48 @@
+module param_tfc_tb;
+
+    // Inputs
+    reg clk;
+    reg reset;
+
+    // Outputs
+    wire red;
+    wire green;
+    wire yellow;
+
+    // Instantiate the DUT
+    param_tfc uut (
+        .clk(clk),
+        .reset(reset),
+        .red(red),
+        .green(green),
+        .yellow(yellow)
+    );
+
+    // Clock generation (10 ns period)
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    // Stimulus
+    initial begin
+        // Initialize inputs
+        reset = 1;
+
+        // Hold reset for some time
+        #10;
+        reset = 0;
+
+        // Run simulation for a few clock cycles
+        #200;
+
+        $finish;
+    end
+
+    // Monitor outputs
+    initial begin
+        $monitor("Time=%0t | Reset=%b | Red=%b Green=%b Yellow=%b",
+                  $time, reset, red, green, yellow);
+    end
+
+endmodule
